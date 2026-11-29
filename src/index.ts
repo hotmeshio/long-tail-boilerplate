@@ -93,6 +93,12 @@ async function main() {
       strategy: 'mcp',
     },
 
+    // Guided retention (DB Maintenance): rows completed or processed within
+    // these many days stay out of every review, session and schedule.
+    retention: {
+      minimumRetentionDays: { jobs: 60, worker_streams: 60, engine_streams: 60, escalations: 60 },
+    },
+
     // NATS event bus — enabled when NATS_URL is set.
     // docker-compose sets: NATS_URL, NATS_WS_TARGET, NATS_TOKEN
     // CDK sets the same three via config and Secrets Manager.
