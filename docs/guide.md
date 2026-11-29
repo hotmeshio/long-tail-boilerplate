@@ -91,9 +91,12 @@ const lt = await start({
   topics: TOPICS,                                        // config/topics.ts
   mcp: { serverFactories: MCP_SERVER_FACTORIES },        // config/mcp.ts
   escalation: { strategy: 'mcp' },
+  retention: { minimumRetentionDays: { jobs: 60, worker_streams: 60, engine_streams: 60, escalations: 60 } },
   events: { nats: { url, wsProxy, token } },             // live dashboard updates
 });
 ```
+
+`retention.minimumRetentionDays` is the floor for DB Maintenance: rows completed or processed within that many days stay out of every review, session and schedule. This repo keeps 60 days for each table.
 
 `APP_ROLE` splits the same image into two services on AWS: `api` serves the dashboard, REST, and `/mcp`, and runs read-only observers of the workers; `worker` runs the workflows. Unset (local), one process does both.
 
