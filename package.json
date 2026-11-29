@@ -1,6 +1,6 @@
 {
   "name": "my-longtail-app",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "private": true,
   "description": "Durable workflows with IAM, MCP tools, and a built-in dashboard. Powered by PostgreSQL.",
   "main": "src/index.ts",
@@ -101,8 +101,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hotmeshio/hotmesh": "^0.33.0",
-    "@hotmeshio/long-tail": "^0.42.0",
+    "@hotmeshio/hotmesh": "^0.33.1",
+    "@hotmeshio/long-tail": "^0.42.1",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "bcryptjs": "^2.4.3",
     "pg": "^8.13.0",
